@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Food Delivery</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <i class="fa-solid fa-utensils"></i> Foodie
+    </a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#menu">Menu</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <button class="icon-button" onclick="toggleTheme()" title="Toggle theme">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button class="icon-button" onclick="showOrders()" title="My Orders">
+            <i class="fa-solid fa-box"></i>
+        </button>
+
+        <button class="cart-button" onclick="openCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-small">🔥 Delicious food, delivered fast</p>
+
+        <h1>
+            Good Food.<br>
+            <span>Good Mood.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover delicious meals made with fresh ingredients
+            and delivered straight to your doorstep.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#menu" class="btn primary-btn">Explore Menu →</a>
+            <a href="#offers" class="btn secondary-btn">View Offers</a>
+        </div>
+
+        <div class="features">
+            <div>🚴 <strong>Fast Delivery</strong></div>
+            <div>🌿 <strong>Fresh Food</strong></div>
+            <div>⭐ <strong>Top Rated</strong></div>
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="food-icon">🍽️</div>
+
+        <h2>Delicious Food</h2>
+
+        <p>Freshly prepared meals delivered to your door.</p>
+
+        <div class="hero-rating">
+
+            <div>
+                ⭐
+                <strong>4.9/5</strong>
+                <small>Customer Rating</small>
+            </div>
+
+            <div>
+                🕒
+                <strong>25 min</strong>
+                <small>Delivery Time</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section id="categories" class="section">
+
+    <div class="section-heading">
+        <p>EXPLORE</p>
+        <h2>Food Categories</h2>
+    </div>
+
+    <div class="categories">
+
+        <button class="category-card" onclick="filterFood('Burgers')">
+            <div class="category-icon">🍔</div>
+            <h3>Burgers</h3>
+            <p>Juicy & delicious</p>
+        </button>
+
+        <button class="category-card" onclick="filterFood('Pizza')">
+            <div class="category-icon">🍕</div>
+            <h3>Pizza</h3>
+            <p>Hot & cheesy</p>
+        </button>
+
+        <button class="category-card" onclick="filterFood('Biryani')">
+            <div class="category-icon">🍛</div>
+            <h3>Biryani</h3>
+            <p>Rich & flavorful</p>
+        </button>
+
+        <button class="category-card" onclick="filterFood('Desserts')">
+            <div class="category-icon">🍰</div>
+            <h3>Desserts</h3>
+            <p>Sweet treats</p>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- MENU -->
+
+<section id="menu" class="section menu-section">
+
+    <div class="section-heading">
+        <p>OUR MENU</p>
+        <h2>Popular Dishes</h2>
+    </div>
+
+    <div class="menu-controls">
+
+        <input
+            type="search"
+            id="searchFood"
+            placeholder="🔍 Search your favourite food..."
+        >
+
+        <select id="sortFood">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Biryani">Biryani</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Starters">Starters</option>
+        </select>
+
+        <button class="secondary-btn filter-reset" onclick="resetFilters()">
+            Reset
+        </button>
+
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+
+</section>
+
+
+<!-- OFFERS -->
+
+<section id="offers" class="offer-section">
+
+    <div class="offer-box">
+
+        <div>
+
+            <p>LIMITED TIME OFFER</p>
+
+            <h2>Get 30% OFF 🎉</h2>
+
+            <p>Enjoy delicious food with our special discount coupon.</p>
+
+            <div class="coupon">
+                <strong>FOODIE30</strong>
+
+                <button onclick="copyCoupon()">
+                    Copy Coupon 📋
+                </button>
+            </div>
+
+        </div>
+
+        <div class="offer-icon">🎁</div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="section reviews-section">
+
+    <div class="section-heading">
+        <p>TESTIMONIALS</p>
+        <h2>Customer Reviews</h2>
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review-card">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"Amazing food and super fast delivery!"</p>
+            <strong>Rahul</strong>
+        </div>
+
+        <div class="review-card">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"The biryani was delicious. Highly recommended."</p>
+            <strong>Priya</strong>
+        </div>
+
+        <div class="review-card">
+            <div>⭐⭐⭐⭐⭐</div>
+            <p>"Great experience and easy ordering process."</p>
+            <strong>Arjun</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact-section">
+
+    <div class="contact-content">
+
+        <p>CONTACT</p>
+        <h2>Get in touch</h2>
+
+        <p>Have a question? Send us a message.</p>
+
+    </div>
+
+    <form id="contactForm">
+
+        <label>Name</label>
+        <input type="text" id="name" required placeholder="Enter your name">
+
+        <label>Email</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+
+        <label>Message</label>
+        <textarea id="message" required placeholder="Enter your message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>🍽️ Foodie</h2>
+    <p>Delicious food delivered to your doorstep.</p>
+    <p>© 2026 Foodie. All rights reserved.</p>
+</footer>
+
+
+<!-- CART OVERLAY -->
+
+<div id="cartOverlay" class="overlay" onclick="closeCart()"></div>
+
+<aside id="cartSidebar" class="cart-sidebar">
+
+    <div class="cart-header">
+        <h2>Your Cart 🛒</h2>
+        <button onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+
+        <div class="coupon-input">
+            <input type="text" id="couponInput" placeholder="Enter coupon code">
+            <button onclick="applyCoupon()">Apply</button>
+        </div>
+
+        <div class="bill-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">₹0</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Delivery Fee</span>
+            <strong id="deliveryFee">₹0</strong>
+        </div>
+
+        <div class="bill-row discount-row">
+            <span>Discount</span>
+            <strong id="discount">₹0</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <strong id="cartTotal">₹0</strong>
+        </div>
+
+        <button class="checkout-btn" onclick="openPayment()">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- FOOD DETAILS MODAL -->
+
+<div id="detailsModal" class="modal-overlay">
+
+    <div class="details-box">
+
+        <button class="modal-close" onclick="closeDetails()">✕</button>
+
+        <div id="detailsContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- CHECKOUT AND PAYMENT -->
+
+<div id="paymentModal" class="modal-overlay">
+
+    <div class="payment-box">
+
+        <button class="modal-close" onclick="closePayment()">✕</button>
+
+        <h2>Checkout & Payment 💳</h2>
+
+        <p class="muted">Complete your delivery information.</p>
+
+        <div class="checkout-fields">
+
+            <label>Full Name</label>
+            <input type="text" id="customerName" placeholder="Your full name">
+
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone" maxlength="10" placeholder="10-digit mobile number">
+
+            <label>Delivery Address</label>
+            <textarea id="customerAddress" placeholder="House number, street, city and PIN code"></textarea>
+
+        </div>
+
+        <div class="order-total">
+            <span>Order Total</span>
+            <strong id="paymentTotal">₹0</strong>
+        </div>
+
+        <h3 class="payment-heading">Choose Payment Method</h3>
+
+        <div class="payment-options">
+
+            <button class="payment-option active" onclick="selectPayment('upi',this)">
+                📱 UPI
+                <small>Google Pay / PhonePe / Paytm</small>
+            </button>
+
+            <button class="payment-option" onclick="selectPayment('card',this)">
+                💳 Card
+                <small>Credit / Debit Card</small>
+            </button>
+
+            <button class="payment-option" onclick="selectPayment('cash',this)">
+                💵 Cash
+                <small>Cash on Delivery</small>
+            </button>
+
+        </div>
+
+        <div id="upiDetails" class="payment-details">
+
+            <label>UPI ID</label>
+            <input type="text" id="upiId" placeholder="example@upi">
+
+        </div>
+
+        <div id="cardDetails" class="payment-details hidden">
+
+            <label>Card Number (Demo)</label>
+            <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456">
+
+            <label>Expiry Date</label>
+            <input type="text" id="expiry" maxlength="5" placeholder="MM/YY">
+
+            <label>CVV</label>
+            <input type="password" id="cvv" maxlength="3" placeholder="123">
+
+        </div>
+
+        <div id="cashDetails" class="payment-details hidden">
+            <p>💵 Pay when your food is delivered.</p>
+        </div>
+
+        <div class="demo-notice">
+            ⚠️ Demo payment only. No real money will be charged.
+        </div>
+
+        <button class="pay-btn" onclick="completePayment()">
+            Place Order · <span id="payAmount">₹0</span>
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SUCCESS MODAL -->
+
+<div id="successModal" class="modal-overlay">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p id="successMessage"></p>
+
+        <p id="successOrderId"></p>
+
+        <button onclick="closeSuccess()">Continue Shopping</button>
+
+    </div>
+
+</div>
+
+
+<!-- ORDER HISTORY -->
+
+<div id="ordersModal" class="modal-overlay">
+
+    <div class="orders-box">
+
+        <button class="modal-close" onclick="closeOrders()">✕</button>
+
+        <h2>My Orders 📦</h2>
+
+        <div id="ordersList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
