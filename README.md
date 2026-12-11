@@ -9,7 +9,7 @@ The project focuses on providing a simple, user-friendly, and interactive food o
 
 ## 🌐 Live Demo
 
-Website Link:  
+Website Link:  https://laxmi-prasanna06.github.io/Food-Delivery-App/
 
 ## 🚀 Features
 - Browse and search food items
